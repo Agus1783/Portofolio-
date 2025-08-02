@@ -1,0 +1,371 @@
+/* Impor Google Font (tempel di sini) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* Variabel Warna (memudahkan jika ingin ganti tema) */
+:root {
+    --primary-color: #007BFF; /* Biru */
+    --secondary-color: #333; /* Abu-abu tua untuk teks */
+    --background-color: #f4f4f4; /* Abu-abu muda untuk latar belakang */
+    --card-bg-color: #ffffff; /* Putih untuk kartu */
+    --header-bg-color: #ffffff;
+}
+
+/* Reset Dasar & Gaya Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Membuat kalkulasi ukuran box lebih mudah */
+}
+
+html {
+    scroll-behavior: smooth; /* Efek scroll halus saat klik navigasi */
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Ganti 'Poppins' jika Anda memilih font lain */
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+/* dark mode */
+.dark-mode {
+    background-color: #222;
+    color: var(--background-color);
+}
+
+.dark-mode header {
+    background-color: var(--secondary-color);
+}
+
+.dark-mode #beranda p {
+    color: var(--background-color);
+}
+
+.dark-mode nav ul li a {
+    color: var(--background-color);
+}
+
+.dark-mode .kartu-keahlian, 
+.dark-mode .kartu-proyek {
+    background-color: #222;
+    box-shadow: 0 4px 8px rgba(249, 245, 245, 0.1);
+}
+
+.dark-mode .kartu-proyek a {
+    background-color: #fff;
+    color: #222;
+}
+
+.dark-mode .daftar-keahlian,
+.dark-mode .daftar-proyek {
+    color: #fff;
+}
+
+.dark-mode footer {
+    background-color: #111;
+    color: #fff;
+}
+
+
+/* Kontainer untuk membatasi lebar konten di tengah */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto; /* Trik untuk menengahkan konten */
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Gaya untuk Header & Navigasi */
+header {
+    background-color: var(--header-bg-color);
+    padding: 15px 50px;
+    position: sticky; /* Membuat header tetap di atas saat di-scroll */
+    width: 100%;
+    top: 0;
+    z-index: 100; /* Memastikan header selalu di lapisan teratas */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* Mendorong logo ke kiri dan menu ke kanan */
+    align-items: center;
+    position: sticky;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none; /* Menghilangkan titik-titik pada list */
+    display: flex;
+    gap: 20px; /* Memberi jarak antar menu */
+}
+
+nav ul li a {
+    text-decoration: none; /* Menghilangkan garis bawah pada link */
+    color: var(--secondary-color);
+    font-weight: bold;
+    transition: color 0.3s ease; /* Efek transisi saat hover */
+    cursor: pointer;
+}
+
+/* Gaya untuk bagian Hero (Beranda) */
+#beranda {
+    position: relative;
+    padding-top: 120px;
+    padding-bottom: 1.4rem; /* Memberi ruang agar tidak tertutup header */
+    text-align: center;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    scroll-margin-top: 90px;
+}
+#beranda::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url(../assets/image/bg1.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    z-index:0;
+    margin-top: 120px;
+    border-radius: 18px;
+}
+
+
+#beranda > * {
+    position: relative;
+    z-index: 1;
+}
+
+#beranda p {
+    color: var(--secondary-color);
+    font-weight: 200;
+}
+
+/* #tentang {
+    padding-top: 5rem;
+    padding-bottom: 1.4rem;
+} */
+/* Gaya untuk Kartu (Keahlian & Proyek) */
+.daftar-keahlian, .daftar-proyek {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.kartu-keahlian, .kartu-proyek {
+    background-color: var(--card-bg-color);
+    padding: 20px;
+    border-radius: 8px; /* Sudut melengkung */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    flex-basis: 200px; /* Lebar dasar kartu */
+    transition: 
+        background-color 0.3s ease-in-out,
+        color 0.3s,
+        box-shadow 0.3s,
+        transform 0.3s;
+}
+
+.kartu-proyek {
+    text-align: left;
+    flex-basis: 300px;
+    flex-grow: 1;
+}
+
+.kartu-proyek a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* Gaya untuk Form Kontak */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+/* Gaya untuk Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+footer ul  {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding-top: 15px;
+}
+
+footer ul li a {
+    color: var(--primary-color);
+}
+
+/* animasi scroll */
+
+/* kondisi awal sebelum terlihat */
+.animasi-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+
+/* kondisi elemen saat terlihat */
+.animasi-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+} 
+
+/* hamburger menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 200;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 4px 0;
+    background-color: var(--secondary-color);
+    border-radius: 2px;
+    transition: 0.4s;
+}
+
+#beranda, #tentang, #keahlian, #proyek, #kontak {
+    scroll-margin-top: 40px;
+}
+
+/* hover */
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.kartu-keahlian:hover, .kartu-proyek:hover {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 1.5px 4px rgba(0,0,0,0.10);
+    /* Consistent with card hover effect */
+    /* box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 1.5px 4px rgba(0,0,0,0.10); */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 1.5px 4px rgba(0,0,0,0.10);
+    /* Or use the same as .kartu-keahlian:hover for full consistency: */
+    /* box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 1.5px 4px rgba(0,0,0,0.10); */
+    transform: translateY(-8px) scale(1.03);
+    transition: background-color 0.3s ease-in-out,
+    color 0.3s, box-shadow 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.kartu-proyek:hover a {
+    background-color: yellow;
+    color: var(--secondary-color); /* Agar teks tetap terbaca */
+}
+
+footer ul li a:hover{
+    color: white;
+    cursor: pointer;    
+}
+
+/* media hp */
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .hamburger .bar {
+        background-color: var(--secondary-color);
+        transition: background-color 0.3s;
+    }
+
+    .dark-mode .hamburger .bar {
+        background-color: #fff;
+    }
+
+    
+    nav ul {
+        position: absolute; /* Posisikan relatif terhadap viewport */
+        /* Sembunyikan di luar layar sebelah kiri */
+        top: 53px; /* Jarak dari atas (sesuaikan dengan tinggi header Anda) */
+        right: -50px;
+        flex-direction: column; /* Susun menu secara vertikal */
+        background: var(--header-bg-color);
+        width: 150px;
+        height: auto;
+        align-items: center;
+        padding: 20px;
+        gap: 0px;
+        transition: 0.3s;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: none;
+    }
+
+    nav ul.nav-active {
+        display: flex;
+    }
+
+    nav ul li {
+        padding: 1.5rem 0;
+    }
+
+    .dark-mode nav ul {
+        background-color: var(--secondary-color);
+        color: var(--background-color);
+    }
+
+    .dark-mode nav ul li a {
+        color: #fff;
+    }
+}

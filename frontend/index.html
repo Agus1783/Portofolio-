@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio W.A.A</title>
+    <link rel="stylesheet" href="css/style.css"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#beranda" class="logo">W.Agus.A</a>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li><a onclick="darkMode()"><img src="./assets/icons/dark_mode.png" id="mode"/></a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="beranda">
+            <h1>Halo, saya Wimbuh Agus Alim</h1>
+            <p>Seorang Junior Web Developer dari Panggul.</p>
+        </section>
+
+        <section id="tentang" class="animasi-scroll">
+            <h2>Tentang Saya</h2>
+            <p>
+                Saya adalah seorang pengembang web pemula yang memiliki ketertarikan 
+                besar dalam menciptakan aplikasi web yang bersih, fungsional, dan ramah pengguna. 
+                Saya menikmati proses belajar teknologi baru dan menerapkannya ke dalam proyek-proyek yang nyata. 
+                Saat ini masih kuliah di Universitas Nusantara PGRI Kediri.
+            </p>
+        </section>
+
+        <section id="keahlian" class="animasi-scroll">
+            <h2>Keahlian Saya</h2>
+            <div class="daftar-keahlian">
+                <div class="kartu-keahlian">HTML5</div>
+                <div class="kartu-keahlian">CSS3</div>
+                <div class="kartu-keahlian">JavaScript</div>
+                <div class="kartu-keahlian">Python</div>
+            </div>
+        </section>
+
+        <section id="proyek" class="animasi-scroll">
+            <h2>Proyek Saya</h2>
+            <div class="daftar-proyek">
+                <div class="kartu-proyek">
+                    <h3>Proyek Portofolio Ini</h3>
+                    <p>Website portofolio pribadi yang dibangun dengan HTML, CSS, dan JavaScript untuk menampilkan keahlian dan proyek.</p>
+                    <a href="#">Lihat Live</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="animasi-scroll">
+            <h2>Hubungi Saya</h2>
+            <form>
+                <label for="nama">Nama:</label>
+                <input type="text" id="nama" name="nama" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="pesan">Pesan:</label>
+                <textarea id="pesan" name="pesan" rows="5" required></textarea>
+
+                <button type="submit">Kirim Pesan</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Wimbuh Agus Alim.</p>
+        <div class="sosmed">
+            <ul>
+                <li><a href="https://www.instagram.com/wimbuh_a_a" target="_blank"><i data-feather="instagram"></i></a></li>
+                <li><a href="https://www.github.com/Agus1783" target="_blank"><i data-feather="github"></i></a></li>
+                <li><a href="https://www.facebook.com/godong.telo.547727" target="_blank"><i data-feather="facebook"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+    <script>
+      feather.replace();
+    </script>
+    <script src="https://unpkg.com/dayjs@1.11.13/dayjs.min.js"></script> <!-- menambahkan library dayjs pada html -->
+    <script src="js/script.js"></script>
+</body>
+</html>
